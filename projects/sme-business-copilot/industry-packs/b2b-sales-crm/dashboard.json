@@ -1,0 +1,36 @@
+{
+  "kpi_ids": [
+    "universal.revenue",
+    "universal.gross_profit",
+    "universal.gross_margin",
+    "universal.conversion_rate",
+    "universal.average_order_value",
+    "universal.target_achievement",
+    "functional.open_pipeline_value",
+    "functional.opportunity_win_rate",
+    "functional.average_sales_cycle_length",
+    "functional.overdue_follow_up_count"
+  ],
+  "display_order": [
+    "universal.revenue",
+    "universal.gross_profit",
+    "universal.gross_margin",
+    "universal.conversion_rate",
+    "universal.average_order_value",
+    "universal.target_achievement",
+    "functional.open_pipeline_value",
+    "functional.opportunity_win_rate",
+    "functional.average_sales_cycle_length",
+    "functional.overdue_follow_up_count"
+  ],
+  "chart_types": [
+    "bar",
+    "line"
+  ],
+  "table_columns": [
+    "name",
+    "value",
+    "unit",
+    "period"
+  ]
+}

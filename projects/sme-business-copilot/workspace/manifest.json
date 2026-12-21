@@ -1,0 +1,49 @@
+{
+  "workspace_id": "sme-business-copilot",
+  "sensitivity": "SYNTHETIC_ONLY",
+  "write_policy": "READ_ONLY_AT_RUNTIME",
+  "sources": [
+    {
+      "path": "data/interactions.csv",
+      "sha256": "bb22e67241c01e1edf1458484d8a7a6d32e7c23e7446c51a0638896c97e469dc",
+      "type": ".csv",
+      "provenance": "PAIPS-HR-001 synthetic demonstration fixture"
+    },
+    {
+      "path": "data/opportunities.csv",
+      "sha256": "0fabf4986c8f8d696d11fc503eca4f5e953ad8f60a341d6cc77e7385576ef544",
+      "type": ".csv",
+      "provenance": "PAIPS-HR-001 synthetic demonstration fixture"
+    },
+    {
+      "path": "data/salespeople.csv",
+      "sha256": "17e527db8c3e318b555c12f198dc2cb8800ccdd4328e9d37b6bb28e73c168b72",
+      "type": ".csv",
+      "provenance": "PAIPS-HR-001 synthetic demonstration fixture"
+    },
+    {
+      "path": "documents/lead-qualification-guidelines.md",
+      "sha256": "c0b129df51e14886528a4b6f6e9984491903905f2be586b96796daf1442843dc",
+      "type": ".md",
+      "provenance": "PAIPS-HR-001 synthetic demonstration fixture"
+    },
+    {
+      "path": "documents/pipeline-stage-definitions.md",
+      "sha256": "fb189dff77ca601d9ec72063a6d20c03c0e8bf326b11895f1eb67dcf042909b3",
+      "type": ".md",
+      "provenance": "PAIPS-HR-001 synthetic demonstration fixture"
+    },
+    {
+      "path": "documents/sales-follow-up-policy.md",
+      "sha256": "9c8335c942a8c225b23819aceee1743a66cf4079211e011026ef4e2572bf8dd6",
+      "type": ".md",
+      "provenance": "PAIPS-HR-001 synthetic demonstration fixture"
+    },
+    {
+      "path": "documents/sales-kpi-definitions.md",
+      "sha256": "795d8ebab1d2c7be311db491f0f839a4b767fa664d26295d4c36179b7059c8f1",
+      "type": ".md",
+      "provenance": "PAIPS-HR-001 synthetic demonstration fixture"
+    }
+  ]
+}

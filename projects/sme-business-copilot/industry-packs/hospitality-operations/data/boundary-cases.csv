@@ -1,0 +1,6 @@
+inventory_night_id,room_id,stay_date,reservation_id,booking_status,channel,room_night_sold,available_inventory,room_revenue,currency,out_of_service
+EDGE-CANCEL,ROOM-01,2026-02-01,RES-CANCEL,CANCELLED,DIRECT,false,true,0.00,USD,false
+EDGE-NOSHOW,ROOM-02,2026-02-02,RES-NOSHOW,NO_SHOW,OTA,false,true,0.00,USD,false
+EDGE-OOS,ROOM-03,2026-02-03,,UNSOLD,N/A,false,false,0.00,USD,true
+EDGE-BOUNDARY,ROOM-04,2026-01-31,RES-BOUNDARY,CHECKED_OUT,DIRECT,true,true,60.00,USD,false
+EDGE-ZERO,ROOM-05,2026-02-04,,UNSOLD,N/A,false,true,0.00,USD,false

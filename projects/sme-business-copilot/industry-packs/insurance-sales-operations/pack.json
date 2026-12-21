@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "pack_id": "insurance-sales-operations",
+  "version": "1.0.0",
+  "workspace_id": "insurance",
+  "name": "Insurance Sales Operations",
+  "industry": "Insurance",
+  "classification": "SYNTHETIC_ONLY",
+  "approval_status": "SYNTHETIC_APPROVED",
+  "compatibility": {
+    "studio_min": "1.0.0",
+    "runtime": "PAIPS-HR-003",
+    "external_enabled": false
+  },
+  "profile": {
+    "company_name": "Insurance Sales Operations",
+    "currency": "USD",
+    "timezone": "UTC",
+    "reporting_period": "calendar_year"
+  },
+  "resources": {
+    "business_configuration": "workspace/hr003/insurance/configuration.json",
+    "knowledge_root": "workspace/advanced/insurance/documents",
+    "knowledge_manifest": "workspace/advanced/insurance/workspace-manifest.json",
+    "synthetic_data": "workspace/hr003/insurance/data/pipeline-source.csv",
+    "dashboard": "industry-packs/insurance-sales-operations/dashboard.json",
+    "golden": "evaluation/hr003/golden-v1.0.json"
+  },
+  "entities": [
+    "customer",
+    "lead",
+    "opportunity",
+    "interaction",
+    "policy",
+    "transaction",
+    "target"
+  ],
+  "kpis": [
+    {
+      "kpi_id": "universal.revenue",
+      "operation": "SUM",
+      "unit": "USD",
+      "version": "1.0.0"
+    },
+    {
+      "kpi_id": "universal.gross_profit",
+      "operation": "DIFFERENCE",
+      "unit": "USD",
+      "version": "1.0.0"
+    },
+    {
+      "kpi_id": "universal.gross_margin",
+      "operation": "RATIO",
+      "unit": "percent",
+      "version": "1.0.0"
+    },
+    {
+      "kpi_id": "universal.conversion_rate",
+      "operation": "RATIO",
+      "unit": "percent",
+      "version": "1.0.0"
+    },
+    {
+      "kpi_id": "universal.average_order_value",
+      "operation": "RATIO",
+      "unit": "USD/order",
+      "version": "1.0.0"
+    },
+    {
+      "kpi_id": "universal.target_achievement",
+      "operation": "RATIO",
+      "unit": "percent",
+      "version": "1.0.0"
+    },
+    {
+      "kpi_id": "functional.open_pipeline_value",
+      "operation": "SUM",
+      "unit": "USD",
+      "version": "1.0.0"
+    },
+    {
+      "kpi_id": "functional.overdue_follow_up_count",
+      "operation": "COUNT",
+      "unit": "count",
+      "version": "1.0.0"
+    },
+    {
+      "kpi_id": "industry.insurance_ape",
+      "operation": "SUM",
+      "unit": "USD/year",
+      "version": "1.0.0"
+    },
+    {
+      "kpi_id": "industry.insurance_persistency_rate",
+      "operation": "RATIO",
+      "unit": "percent",
+      "version": "1.0.0"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "sales.follow_up_interval_by_stage",
+      "rule_type": "FOLLOW_UP_INTERVAL_BY_STAGE"
+    },
+    {
+      "rule_id": "sales.overdue_follow_up_detection",
+      "rule_type": "OVERDUE_FOLLOW_UP_DETECTION"
+    },
+    {
+      "rule_id": "sales.stage_eligibility",
+      "rule_type": "STAGE_ELIGIBILITY"
+    },
+    {
+      "rule_id": "sales.missing_required_information",
+      "rule_type": "MISSING_REQUIRED_INFORMATION"
+    },
+    {
+      "rule_id": "insurance.approved.synthetic-definition",
+      "rule_type": "DOCUMENTED_KPI_DEFINITION"
+    }
+  ],
+  "dashboard": {
+    "kpi_ids": [
+      "universal.revenue",
+      "universal.gross_profit",
+      "universal.gross_margin",
+      "universal.conversion_rate",
+      "universal.average_order_value",
+      "universal.target_achievement",
+      "functional.open_pipeline_value",
+      "functional.overdue_follow_up_count",
+      "industry.insurance_ape",
+      "industry.insurance_persistency_rate"
+    ],
+    "display_order": [
+      "universal.revenue",
+      "universal.gross_profit",
+      "universal.gross_margin",
+      "universal.conversion_rate",
+      "universal.average_order_value",
+      "universal.target_achievement",
+      "functional.open_pipeline_value",
+      "functional.overdue_follow_up_count",
+      "industry.insurance_ape",
+      "industry.insurance_persistency_rate"
+    ],
+    "chart_types": [
+      "bar",
+      "line"
+    ],
+    "table_columns": [
+      "name",
+      "value",
+      "unit",
+      "period"
+    ]
+  },
+  "suggested_questions": [
+    "What is synthetic APE for the reporting period?",
+    "What is the persistency rate for the 2025 issue cohort?",
+    "Which opportunities need follow-up?",
+    "Which qualification evidence is missing?"
+  ],
+  "provenance": "Synthetic demonstration pack; not a real business policy or customer system."
+}

@@ -1,0 +1,6 @@
+deal_ref,client_label,pipeline_step,deal_amount,currency,last_touch,decision_owner,opened_on,closed_on
+DEAL-Q,Synthetic Clinic,qualified,50000,USD,2026-12-07,Synthetic Adviser A,2026-01-01,
+DEAL-P,Synthetic School,proposal,70000,USD,2026-12-05,Synthetic Adviser B,2026-02-01,
+DEAL-N,Synthetic Retail,negotiation,30000,USD,2026-12-09,Synthetic Adviser C,2026-03-01,
+DEAL-W,Synthetic Won,won,20000,USD,2026-11-01,Synthetic Adviser D,2026-09-01,2026-10-01
+DEAL-L,Synthetic Lost,lost,10000,USD,2026-11-01,,2026-10-01,2026-11-01

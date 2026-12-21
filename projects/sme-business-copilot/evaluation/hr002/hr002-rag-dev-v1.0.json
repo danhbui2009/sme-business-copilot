@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "split": "DEVELOPMENT_ONLY",
+  "data_sensitivity": "SYNTHETIC_ONLY",
+  "cases": [
+    {
+      "workspace": "b2b-consulting",
+      "question": "Qualified B2B consulting follow-up interval",
+      "as_of": "2026-12-10",
+      "expected_source": "documents/sales-follow-up-policy.md"
+    },
+    {
+      "workspace": "insurance",
+      "question": "Insurance proposal follow-up interval",
+      "as_of": "2026-12-10",
+      "expected_source": "documents/sales-follow-up-policy.md"
+    }
+  ]
+}

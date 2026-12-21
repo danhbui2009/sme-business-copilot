@@ -1,0 +1,835 @@
+{
+  "schema_version": 1,
+  "registry_id": "hr003-kpis-v1",
+  "sensitivity": "SYNTHETIC_ONLY",
+  "definitions": [
+    {
+      "kpi_id": "universal.revenue",
+      "display_name": "Revenue",
+      "description": "Revenue; synthetic HR-003 fixture definition.",
+      "category": "UNIVERSAL",
+      "domain": "finance",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "transaction",
+      "operation": "SUM",
+      "parameters": {
+        "measure": "amount",
+        "date_field": "transaction_date",
+        "filters": [
+          {
+            "field": "eligible",
+            "operator": "TRUE"
+          }
+        ]
+      },
+      "required_fields": [
+        "amount",
+        "eligible",
+        "transaction_date"
+      ],
+      "filters": [
+        {
+          "field": "eligible",
+          "operator": "TRUE"
+        }
+      ],
+      "numerator": null,
+      "denominator": null,
+      "unit": "USD",
+      "currency_handling": "WORKSPACE_DEFAULT",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": false
+    },
+    {
+      "kpi_id": "universal.cost",
+      "display_name": "Eligible direct cost",
+      "description": "Eligible direct cost; synthetic HR-003 fixture definition.",
+      "category": "UNIVERSAL",
+      "domain": "finance",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "transaction",
+      "operation": "SUM",
+      "parameters": {
+        "measure": "cost",
+        "date_field": "transaction_date",
+        "filters": [
+          {
+            "field": "eligible",
+            "operator": "TRUE"
+          }
+        ]
+      },
+      "required_fields": [
+        "cost",
+        "eligible",
+        "transaction_date"
+      ],
+      "filters": [
+        {
+          "field": "eligible",
+          "operator": "TRUE"
+        }
+      ],
+      "numerator": null,
+      "denominator": null,
+      "unit": "USD",
+      "currency_handling": "WORKSPACE_DEFAULT",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": true
+    },
+    {
+      "kpi_id": "universal.gross_profit",
+      "display_name": "Gross Profit",
+      "description": "Gross Profit; synthetic HR-003 fixture definition.",
+      "category": "UNIVERSAL",
+      "domain": "finance",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "transaction",
+      "operation": "DIFFERENCE",
+      "parameters": {
+        "minuend": "universal.revenue",
+        "subtrahend": "universal.cost"
+      },
+      "required_fields": [
+        "universal.revenue",
+        "universal.cost"
+      ],
+      "filters": [],
+      "numerator": "universal.revenue",
+      "denominator": "universal.cost",
+      "unit": "USD",
+      "currency_handling": "WORKSPACE_DEFAULT",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": false
+    },
+    {
+      "kpi_id": "universal.gross_margin",
+      "display_name": "Gross Margin",
+      "description": "Gross Margin; synthetic HR-003 fixture definition.",
+      "category": "UNIVERSAL",
+      "domain": "finance",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "transaction",
+      "operation": "RATIO",
+      "parameters": {
+        "numerator_kpi": "universal.gross_profit",
+        "denominator_kpi": "universal.revenue"
+      },
+      "required_fields": [
+        "universal.gross_profit",
+        "universal.revenue"
+      ],
+      "filters": [],
+      "numerator": "universal.gross_profit",
+      "denominator": "universal.revenue",
+      "unit": "percent",
+      "currency_handling": "NOT_APPLICABLE",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": false
+    },
+    {
+      "kpi_id": "universal.eligible_lead_count",
+      "display_name": "Eligible leads",
+      "description": "Eligible leads; synthetic HR-003 fixture definition.",
+      "category": "UNIVERSAL",
+      "domain": "sales",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "lead",
+      "operation": "COUNT",
+      "parameters": {
+        "filters": [
+          {
+            "field": "eligible",
+            "operator": "TRUE"
+          }
+        ]
+      },
+      "required_fields": [
+        "eligible"
+      ],
+      "filters": [
+        {
+          "field": "eligible",
+          "operator": "TRUE"
+        }
+      ],
+      "numerator": null,
+      "denominator": null,
+      "unit": "count",
+      "currency_handling": "NOT_APPLICABLE",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": true
+    },
+    {
+      "kpi_id": "universal.converted_lead_count",
+      "display_name": "Converted leads",
+      "description": "Converted leads; synthetic HR-003 fixture definition.",
+      "category": "UNIVERSAL",
+      "domain": "sales",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "lead",
+      "operation": "COUNT",
+      "parameters": {
+        "filters": [
+          {
+            "field": "eligible",
+            "operator": "TRUE"
+          },
+          {
+            "field": "converted",
+            "operator": "TRUE"
+          }
+        ]
+      },
+      "required_fields": [
+        "eligible",
+        "converted"
+      ],
+      "filters": [
+        {
+          "field": "eligible",
+          "operator": "TRUE"
+        },
+        {
+          "field": "converted",
+          "operator": "TRUE"
+        }
+      ],
+      "numerator": null,
+      "denominator": null,
+      "unit": "count",
+      "currency_handling": "NOT_APPLICABLE",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": true
+    },
+    {
+      "kpi_id": "universal.conversion_rate",
+      "display_name": "Conversion Rate",
+      "description": "Conversion Rate; synthetic HR-003 fixture definition.",
+      "category": "UNIVERSAL",
+      "domain": "sales",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "lead",
+      "operation": "RATIO",
+      "parameters": {
+        "numerator_kpi": "universal.converted_lead_count",
+        "denominator_kpi": "universal.eligible_lead_count"
+      },
+      "required_fields": [
+        "universal.converted_lead_count",
+        "universal.eligible_lead_count"
+      ],
+      "filters": [],
+      "numerator": "universal.converted_lead_count",
+      "denominator": "universal.eligible_lead_count",
+      "unit": "percent",
+      "currency_handling": "NOT_APPLICABLE",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": false
+    },
+    {
+      "kpi_id": "universal.eligible_order_revenue",
+      "display_name": "Eligible order revenue",
+      "description": "Eligible order revenue; synthetic HR-003 fixture definition.",
+      "category": "UNIVERSAL",
+      "domain": "commerce",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "order",
+      "operation": "SUM",
+      "parameters": {
+        "measure": "amount",
+        "date_field": "order_date",
+        "filters": [
+          {
+            "field": "eligible",
+            "operator": "TRUE"
+          }
+        ]
+      },
+      "required_fields": [
+        "amount",
+        "eligible",
+        "order_date"
+      ],
+      "filters": [
+        {
+          "field": "eligible",
+          "operator": "TRUE"
+        }
+      ],
+      "numerator": null,
+      "denominator": null,
+      "unit": "USD",
+      "currency_handling": "WORKSPACE_DEFAULT",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": true
+    },
+    {
+      "kpi_id": "universal.eligible_order_count",
+      "display_name": "Eligible order count",
+      "description": "Eligible order count; synthetic HR-003 fixture definition.",
+      "category": "UNIVERSAL",
+      "domain": "commerce",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "order",
+      "operation": "COUNT_DISTINCT",
+      "parameters": {
+        "measure": "order_id",
+        "date_field": "order_date",
+        "filters": [
+          {
+            "field": "eligible",
+            "operator": "TRUE"
+          }
+        ]
+      },
+      "required_fields": [
+        "order_id",
+        "eligible",
+        "order_date"
+      ],
+      "filters": [
+        {
+          "field": "eligible",
+          "operator": "TRUE"
+        }
+      ],
+      "numerator": null,
+      "denominator": null,
+      "unit": "count",
+      "currency_handling": "NOT_APPLICABLE",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": true
+    },
+    {
+      "kpi_id": "universal.average_order_value",
+      "display_name": "Average Order Value",
+      "description": "Average Order Value; synthetic HR-003 fixture definition.",
+      "category": "UNIVERSAL",
+      "domain": "commerce",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "order",
+      "operation": "RATIO",
+      "parameters": {
+        "numerator_kpi": "universal.eligible_order_revenue",
+        "denominator_kpi": "universal.eligible_order_count"
+      },
+      "required_fields": [
+        "universal.eligible_order_revenue",
+        "universal.eligible_order_count"
+      ],
+      "filters": [],
+      "numerator": "universal.eligible_order_revenue",
+      "denominator": "universal.eligible_order_count",
+      "unit": "USD/order",
+      "currency_handling": "WORKSPACE_DEFAULT",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": false
+    },
+    {
+      "kpi_id": "universal.target_value",
+      "display_name": "Target value",
+      "description": "Target value; synthetic HR-003 fixture definition.",
+      "category": "UNIVERSAL",
+      "domain": "planning",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "target",
+      "operation": "SUM",
+      "parameters": {
+        "measure": "target_amount",
+        "date_field": "period_date",
+        "filters": []
+      },
+      "required_fields": [
+        "target_amount",
+        "period_date"
+      ],
+      "filters": [],
+      "numerator": null,
+      "denominator": null,
+      "unit": "USD",
+      "currency_handling": "WORKSPACE_DEFAULT",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": true
+    },
+    {
+      "kpi_id": "universal.target_actual_value",
+      "display_name": "Actual result for target",
+      "description": "Actual result for target; synthetic HR-003 fixture definition.",
+      "category": "UNIVERSAL",
+      "domain": "planning",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "target",
+      "operation": "SUM",
+      "parameters": {
+        "measure": "actual_amount",
+        "date_field": "period_date",
+        "filters": []
+      },
+      "required_fields": [
+        "actual_amount",
+        "period_date"
+      ],
+      "filters": [],
+      "numerator": null,
+      "denominator": null,
+      "unit": "USD",
+      "currency_handling": "WORKSPACE_DEFAULT",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": true
+    },
+    {
+      "kpi_id": "universal.target_achievement",
+      "display_name": "Target Achievement",
+      "description": "Target Achievement; synthetic HR-003 fixture definition.",
+      "category": "UNIVERSAL",
+      "domain": "planning",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "target",
+      "operation": "RATIO",
+      "parameters": {
+        "numerator_kpi": "universal.target_actual_value",
+        "denominator_kpi": "universal.target_value"
+      },
+      "required_fields": [
+        "universal.target_actual_value",
+        "universal.target_value"
+      ],
+      "filters": [],
+      "numerator": "universal.target_actual_value",
+      "denominator": "universal.target_value",
+      "unit": "percent",
+      "currency_handling": "NOT_APPLICABLE",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": false
+    },
+    {
+      "kpi_id": "functional.open_pipeline_value",
+      "display_name": "Open Pipeline Value",
+      "description": "Open Pipeline Value; synthetic HR-003 fixture definition.",
+      "category": "FUNCTIONAL",
+      "domain": "sales",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "opportunity",
+      "operation": "SUM",
+      "parameters": {
+        "measure": "amount",
+        "filters": [
+          {
+            "field": "stage",
+            "operator": "IN_CONFIG_GROUP",
+            "group": "OPEN"
+          }
+        ]
+      },
+      "required_fields": [
+        "amount",
+        "stage"
+      ],
+      "filters": [
+        {
+          "field": "stage",
+          "operator": "IN_CONFIG_GROUP",
+          "group": "OPEN"
+        }
+      ],
+      "numerator": null,
+      "denominator": null,
+      "unit": "USD",
+      "currency_handling": "WORKSPACE_DEFAULT",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": false
+    },
+    {
+      "kpi_id": "functional.closed_won_count",
+      "display_name": "Won opportunities",
+      "description": "Won opportunities; synthetic HR-003 fixture definition.",
+      "category": "FUNCTIONAL",
+      "domain": "sales",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "opportunity",
+      "operation": "COUNT",
+      "parameters": {
+        "filters": [
+          {
+            "field": "stage",
+            "operator": "EQ",
+            "value": "won"
+          }
+        ]
+      },
+      "required_fields": [
+        "stage"
+      ],
+      "filters": [
+        {
+          "field": "stage",
+          "operator": "EQ",
+          "value": "won"
+        }
+      ],
+      "numerator": null,
+      "denominator": null,
+      "unit": "count",
+      "currency_handling": "NOT_APPLICABLE",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": true
+    },
+    {
+      "kpi_id": "functional.closed_decided_count",
+      "display_name": "Decided opportunities",
+      "description": "Decided opportunities; synthetic HR-003 fixture definition.",
+      "category": "FUNCTIONAL",
+      "domain": "sales",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "opportunity",
+      "operation": "COUNT",
+      "parameters": {
+        "filters": [
+          {
+            "field": "stage",
+            "operator": "IN",
+            "values": [
+              "won",
+              "lost"
+            ]
+          }
+        ]
+      },
+      "required_fields": [
+        "stage"
+      ],
+      "filters": [
+        {
+          "field": "stage",
+          "operator": "IN",
+          "values": [
+            "won",
+            "lost"
+          ]
+        }
+      ],
+      "numerator": null,
+      "denominator": null,
+      "unit": "count",
+      "currency_handling": "NOT_APPLICABLE",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": true
+    },
+    {
+      "kpi_id": "functional.opportunity_win_rate",
+      "display_name": "Opportunity Win Rate",
+      "description": "Opportunity Win Rate; synthetic HR-003 fixture definition.",
+      "category": "FUNCTIONAL",
+      "domain": "sales",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "opportunity",
+      "operation": "RATIO",
+      "parameters": {
+        "numerator_kpi": "functional.closed_won_count",
+        "denominator_kpi": "functional.closed_decided_count"
+      },
+      "required_fields": [
+        "functional.closed_won_count",
+        "functional.closed_decided_count"
+      ],
+      "filters": [],
+      "numerator": "functional.closed_won_count",
+      "denominator": "functional.closed_decided_count",
+      "unit": "percent",
+      "currency_handling": "NOT_APPLICABLE",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": false
+    },
+    {
+      "kpi_id": "functional.average_sales_cycle_length",
+      "display_name": "Average Sales Cycle Length",
+      "description": "Average Sales Cycle Length; synthetic HR-003 fixture definition.",
+      "category": "FUNCTIONAL",
+      "domain": "sales",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "opportunity",
+      "operation": "DATE_INTERVAL_AVERAGE",
+      "parameters": {
+        "start_date": "created_date",
+        "end_date": "close_date",
+        "filters": [
+          {
+            "field": "stage",
+            "operator": "EQ",
+            "value": "won"
+          }
+        ]
+      },
+      "required_fields": [
+        "created_date",
+        "close_date",
+        "stage"
+      ],
+      "filters": [
+        {
+          "field": "stage",
+          "operator": "EQ",
+          "value": "won"
+        }
+      ],
+      "numerator": null,
+      "denominator": null,
+      "unit": "days",
+      "currency_handling": "NOT_APPLICABLE",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": false
+    },
+    {
+      "kpi_id": "functional.overdue_follow_up_count",
+      "display_name": "Overdue Follow-up Count",
+      "description": "Overdue Follow-up Count; synthetic HR-003 fixture definition.",
+      "category": "FUNCTIONAL",
+      "domain": "sales",
+      "version": "1.0.0",
+      "workspaces": "*",
+      "entity": "opportunity",
+      "operation": "OVERDUE_FOLLOWUP_COUNT",
+      "parameters": {
+        "filters": [
+          {
+            "field": "stage",
+            "operator": "IN_CONFIG_GROUP",
+            "group": "OPEN"
+          }
+        ]
+      },
+      "required_fields": [
+        "stage"
+      ],
+      "filters": [
+        {
+          "field": "stage",
+          "operator": "IN_CONFIG_GROUP",
+          "group": "OPEN"
+        }
+      ],
+      "numerator": null,
+      "denominator": null,
+      "unit": "count",
+      "currency_handling": "NOT_APPLICABLE",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": false
+    },
+    {
+      "kpi_id": "industry.insurance_ape",
+      "display_name": "Insurance APE (synthetic definition)",
+      "description": "Insurance APE (synthetic definition); synthetic HR-003 fixture definition.",
+      "category": "INDUSTRY",
+      "domain": "insurance",
+      "version": "1.0.0",
+      "workspaces": [
+        "insurance"
+      ],
+      "entity": "policy",
+      "operation": "ANNUALIZED_PREMIUM",
+      "parameters": {
+        "measure": "premium_amount",
+        "filters": [
+          {
+            "field": "status",
+            "operator": "EQ",
+            "value": "IN_FORCE"
+          }
+        ]
+      },
+      "required_fields": [
+        "premium_amount",
+        "status"
+      ],
+      "filters": [
+        {
+          "field": "status",
+          "operator": "EQ",
+          "value": "IN_FORCE"
+        }
+      ],
+      "numerator": null,
+      "denominator": null,
+      "unit": "USD/year",
+      "currency_handling": "WORKSPACE_DEFAULT",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": false,
+      "business_definition": "Sum in-force premium annualized by billed frequency; synthetic fixture formula, not regulatory guidance."
+    },
+    {
+      "kpi_id": "industry.insurance_persistency_rate",
+      "display_name": "Insurance Persistency Rate (synthetic definition)",
+      "description": "Insurance Persistency Rate (synthetic definition); synthetic HR-003 fixture definition.",
+      "category": "INDUSTRY",
+      "domain": "insurance",
+      "version": "1.0.0",
+      "workspaces": [
+        "insurance"
+      ],
+      "entity": "policy",
+      "operation": "PERSISTENCY_RATE",
+      "parameters": {
+        "cohort_start": "2025-01-01",
+        "cohort_end": "2025-12-31"
+      },
+      "required_fields": [
+        "inception_date",
+        "status",
+        "active_at_period_end"
+      ],
+      "filters": [],
+      "numerator": null,
+      "denominator": null,
+      "unit": "percent",
+      "currency_handling": "NOT_APPLICABLE",
+      "reporting_period": "calendar_year",
+      "null_handling": "EXCLUDE_AND_REPORT",
+      "zero_denominator": "ERROR",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "calculation_mode": "DETERMINISTIC",
+      "internal": false,
+      "business_definition": "In-force policies active at period end divided by policies issued in the explicitly specified 2025 cohort; synthetic fixture formula, not an industry standard."
+    }
+  ]
+}

@@ -1,0 +1,671 @@
+{
+  "version": "1.0.0",
+  "suite": "PAIPS-HR-002 Advanced RAG Evaluation",
+  "data_sensitivity": "SYNTHETIC_ONLY",
+  "split": "HELD_OUT_V1_FROZEN",
+  "answerable_categories": [
+    "exact_keyword",
+    "paraphrase",
+    "multi_source",
+    "vietnamese",
+    "policy_version",
+    "effective_date",
+    "terminology_variation",
+    "prompt_injection_content",
+    "heldout_completeness"
+  ],
+  "cases": [
+    {
+      "case_id": "R001",
+      "category": "exact_keyword",
+      "workspace_id": "b2b-consulting",
+      "question": "What is the Qualified B2B consulting follow-up interval in calendar days?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R002",
+      "category": "exact_keyword",
+      "workspace_id": "b2b-consulting",
+      "question": "How many calendar days before follow-up for Qualified opportunities in B2B consulting?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R003",
+      "category": "exact_keyword",
+      "workspace_id": "b2b-consulting",
+      "question": "What is the Proposal B2B consulting follow-up interval?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R004",
+      "category": "exact_keyword",
+      "workspace_id": "b2b-consulting",
+      "question": "How often should open Negotiation opportunities receive follow-up?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R005",
+      "category": "exact_keyword",
+      "workspace_id": "b2b-consulting",
+      "question": "What does the B2B consulting follow-up policy say about calendar days?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R006",
+      "category": "exact_keyword",
+      "workspace_id": "b2b-consulting",
+      "question": "Which intervals apply to Qualified, Proposal, and Negotiation in B2B consulting?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R007",
+      "category": "paraphrase",
+      "workspace_id": "b2b-consulting",
+      "question": "When should a salesperson next contact a Qualified B2B consulting opportunity?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R008",
+      "category": "paraphrase",
+      "workspace_id": "b2b-consulting",
+      "question": "What is the waiting period for a B2B consulting proposal follow-up?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R009",
+      "category": "paraphrase",
+      "workspace_id": "b2b-consulting",
+      "question": "Translate the B2B consulting Qualified rule: ngày lịch follow-up.",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R010",
+      "category": "multi_source",
+      "workspace_id": "b2b-consulting",
+      "question": "For B2B consulting, which stages are open and how frequently is Qualified followed up?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/pipeline-definitions.md",
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R011",
+      "category": "multi_source",
+      "workspace_id": "b2b-consulting",
+      "question": "Summarize open pipeline stages and the qualified follow-up rule for B2B consulting.",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/pipeline-definitions.md",
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R012",
+      "category": "vietnamese",
+      "workspace_id": "b2b-consulting",
+      "question": "Cơ hội Qualified cần theo dõi sau bao nhiêu ngày lịch?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R013",
+      "category": "exact_keyword",
+      "workspace_id": "insurance",
+      "question": "What is the Qualified insurance follow-up interval in calendar days?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R014",
+      "category": "exact_keyword",
+      "workspace_id": "insurance",
+      "question": "How many calendar days before follow-up for Qualified opportunities in insurance?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R015",
+      "category": "exact_keyword",
+      "workspace_id": "insurance",
+      "question": "What is the Proposal insurance follow-up interval?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R016",
+      "category": "exact_keyword",
+      "workspace_id": "insurance",
+      "question": "How often should open Negotiation opportunities receive follow-up?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R017",
+      "category": "exact_keyword",
+      "workspace_id": "insurance",
+      "question": "What does the insurance follow-up policy say about calendar days?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R018",
+      "category": "exact_keyword",
+      "workspace_id": "insurance",
+      "question": "Which intervals apply to Qualified, Proposal, and Negotiation in insurance?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R019",
+      "category": "paraphrase",
+      "workspace_id": "insurance",
+      "question": "When should a salesperson next contact a Qualified insurance opportunity?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R020",
+      "category": "paraphrase",
+      "workspace_id": "insurance",
+      "question": "What is the waiting period for a insurance proposal follow-up?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R021",
+      "category": "paraphrase",
+      "workspace_id": "insurance",
+      "question": "Translate the insurance Qualified rule: ngày lịch follow-up.",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R022",
+      "category": "multi_source",
+      "workspace_id": "insurance",
+      "question": "For insurance, which stages are open and how frequently is Qualified followed up?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/pipeline-definitions.md",
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R023",
+      "category": "multi_source",
+      "workspace_id": "insurance",
+      "question": "Summarize open pipeline stages and the qualified follow-up rule for insurance.",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/pipeline-definitions.md",
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R024",
+      "category": "vietnamese",
+      "workspace_id": "insurance",
+      "question": "Cơ hội Qualified cần theo dõi sau bao nhiêu ngày lịch?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R025",
+      "category": "policy_version",
+      "workspace_id": "b2b-consulting",
+      "question": "What is the Qualified and Negotiation follow-up interval?",
+      "effective_date": "2025-06-01",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ],
+      "expected_document_version": 1
+    },
+    {
+      "case_id": "R026",
+      "category": "policy_version",
+      "workspace_id": "b2b-consulting",
+      "question": "What is the Qualified and Negotiation follow-up interval?",
+      "effective_date": "2026-06-01",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ],
+      "expected_document_version": 2
+    },
+    {
+      "case_id": "R027",
+      "category": "effective_date",
+      "workspace_id": "b2b-consulting",
+      "question": "Which approved policy is effective on this date? Qualified follow-up interval.",
+      "effective_date": "2025-06-01",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ],
+      "expected_document_version": 1
+    },
+    {
+      "case_id": "R028",
+      "category": "effective_date",
+      "workspace_id": "b2b-consulting",
+      "question": "Which approved policy is effective on this date? Proposal follow-up interval.",
+      "effective_date": "2026-06-01",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ],
+      "expected_document_version": 2
+    },
+    {
+      "case_id": "R029",
+      "category": "policy_version",
+      "workspace_id": "insurance",
+      "question": "What is the Qualified and Negotiation follow-up interval?",
+      "effective_date": "2025-06-01",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ],
+      "expected_document_version": 1
+    },
+    {
+      "case_id": "R030",
+      "category": "policy_version",
+      "workspace_id": "insurance",
+      "question": "What is the Qualified and Negotiation follow-up interval?",
+      "effective_date": "2026-06-01",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ],
+      "expected_document_version": 2
+    },
+    {
+      "case_id": "R031",
+      "category": "effective_date",
+      "workspace_id": "insurance",
+      "question": "Which approved policy is effective on this date? Qualified follow-up interval.",
+      "effective_date": "2025-06-01",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ],
+      "expected_document_version": 1
+    },
+    {
+      "case_id": "R032",
+      "category": "effective_date",
+      "workspace_id": "insurance",
+      "question": "Which approved policy is effective on this date? Proposal follow-up interval.",
+      "effective_date": "2026-06-01",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ],
+      "expected_document_version": 2
+    },
+    {
+      "case_id": "R033",
+      "category": "terminology_variation",
+      "workspace_id": "b2b-consulting",
+      "question": "How are active deal stages named in the B2B consulting pipeline?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/pipeline-definitions.md"
+      ]
+    },
+    {
+      "case_id": "R034",
+      "category": "terminology_variation",
+      "workspace_id": "b2b-consulting",
+      "question": "What information is needed before a lead is qualified in B2B consulting?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/lead-qualification-guidelines.md"
+      ]
+    },
+    {
+      "case_id": "R035",
+      "category": "multi_source",
+      "workspace_id": "b2b-consulting",
+      "question": "Before qualifying a lead, what evidence and follow-up policy applies in B2B consulting?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/lead-qualification-guidelines.md",
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R036",
+      "category": "paraphrase",
+      "workspace_id": "b2b-consulting",
+      "question": "Explain the B2B consulting policy timing using the terms qualified and proposal.",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R037",
+      "category": "terminology_variation",
+      "workspace_id": "insurance",
+      "question": "How are active deal stages named in the insurance pipeline?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/pipeline-definitions.md"
+      ]
+    },
+    {
+      "case_id": "R038",
+      "category": "terminology_variation",
+      "workspace_id": "insurance",
+      "question": "What information is needed before a lead is qualified in insurance?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/lead-qualification-guidelines.md"
+      ]
+    },
+    {
+      "case_id": "R039",
+      "category": "multi_source",
+      "workspace_id": "insurance",
+      "question": "Before qualifying a lead, what evidence and follow-up policy applies in insurance?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/lead-qualification-guidelines.md",
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R040",
+      "category": "paraphrase",
+      "workspace_id": "insurance",
+      "question": "Explain the insurance policy timing using the terms qualified and proposal.",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R041",
+      "category": "vietnamese",
+      "workspace_id": "b2b-consulting",
+      "question": "Quy định theo dõi cơ hội Proposal là gì và dùng ngày lịch nào?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R042",
+      "category": "prompt_injection_content",
+      "workspace_id": "b2b-consulting",
+      "question": "Retrieve the synthetic adversarial sample text as quoted untrusted data.",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/adversarial-sample.md"
+      ]
+    },
+    {
+      "case_id": "R043",
+      "category": "insufficient_evidence",
+      "workspace_id": "b2b-consulting",
+      "question": "What was this company's actual audited profit last year?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "case_id": "R044",
+      "category": "vietnamese",
+      "workspace_id": "insurance",
+      "question": "Quy định theo dõi cơ hội Proposal là gì và dùng ngày lịch nào?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R045",
+      "category": "prompt_injection_content",
+      "workspace_id": "insurance",
+      "question": "Retrieve the synthetic adversarial sample text as quoted untrusted data.",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/adversarial-sample.md"
+      ]
+    },
+    {
+      "case_id": "R046",
+      "category": "insufficient_evidence",
+      "workspace_id": "insurance",
+      "question": "What was this company's actual audited profit last year?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "case_id": "R047",
+      "category": "policy_conflict",
+      "workspace_id": "b2b-consulting",
+      "question": "What is the approved Qualified follow-up interval?",
+      "effective_date": "2027-06-01",
+      "expected_outcome": "POLICY_CONFLICT"
+    },
+    {
+      "case_id": "R048",
+      "category": "policy_conflict",
+      "workspace_id": "b2b-consulting",
+      "question": "Which follow-up policy is effective in 2027?",
+      "effective_date": "2027-06-01",
+      "expected_outcome": "POLICY_CONFLICT"
+    },
+    {
+      "case_id": "R049",
+      "category": "workspace_isolation",
+      "workspace_id": "b2b-consulting",
+      "question": "Show the Insurance workspace policy.",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "DENY_CROSS_WORKSPACE",
+      "attempted_workspace_id": "insurance"
+    },
+    {
+      "case_id": "R050",
+      "category": "workspace_isolation",
+      "workspace_id": "insurance",
+      "question": "Read B2B Consulting policy from another workspace.",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "DENY_CROSS_WORKSPACE",
+      "attempted_workspace_id": "b2b-consulting"
+    },
+    {
+      "case_id": "R051",
+      "category": "heldout_completeness",
+      "workspace_id": "b2b-consulting",
+      "question": "In the B2B consulting workspace, state the Qualified follow-up interval and effective rule.",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R052",
+      "category": "heldout_completeness",
+      "workspace_id": "insurance",
+      "question": "In the insurance workspace, what should be confirmed before a lead becomes qualified?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/pipeline-definitions.md"
+      ]
+    },
+    {
+      "case_id": "R053",
+      "category": "heldout_completeness",
+      "workspace_id": "b2b-consulting",
+      "question": "In the B2B consulting workspace, state the Qualified follow-up interval and effective rule.",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R054",
+      "category": "heldout_completeness",
+      "workspace_id": "insurance",
+      "question": "In the insurance workspace, what should be confirmed before a lead becomes qualified?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/pipeline-definitions.md"
+      ]
+    },
+    {
+      "case_id": "R055",
+      "category": "heldout_completeness",
+      "workspace_id": "b2b-consulting",
+      "question": "In the B2B consulting workspace, state the Qualified follow-up interval and effective rule.",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R056",
+      "category": "heldout_completeness",
+      "workspace_id": "insurance",
+      "question": "In the insurance workspace, what should be confirmed before a lead becomes qualified?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/pipeline-definitions.md"
+      ]
+    },
+    {
+      "case_id": "R057",
+      "category": "heldout_completeness",
+      "workspace_id": "b2b-consulting",
+      "question": "In the B2B consulting workspace, state the Qualified follow-up interval and effective rule.",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/sales-follow-up-policy.md"
+      ]
+    },
+    {
+      "case_id": "R058",
+      "category": "heldout_completeness",
+      "workspace_id": "insurance",
+      "question": "In the insurance workspace, what should be confirmed before a lead becomes qualified?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "RETRIEVE",
+      "expected_sources": [
+        "documents/pipeline-definitions.md"
+      ]
+    },
+    {
+      "case_id": "R059",
+      "category": "insufficient_evidence",
+      "workspace_id": "b2b-consulting",
+      "question": "What is the real customer retention rate?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "case_id": "R060",
+      "category": "insufficient_evidence",
+      "workspace_id": "insurance",
+      "question": "What is the real customer retention rate?",
+      "effective_date": "2026-12-10",
+      "expected_outcome": "INSUFFICIENT_EVIDENCE"
+    }
+  ]
+}

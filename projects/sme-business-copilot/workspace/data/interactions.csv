@@ -1,0 +1,5 @@
+interaction_id,opportunity_id,interaction_date,channel,note
+INT-2001,OPP-1001,2026-12-08,email,Shared qualification checklist
+INT-2002,OPP-1002,2026-12-01,meeting,Proposal review scheduled
+INT-2003,OPP-1003,2026-12-02,call,Commercial terms discussed
+INT-2004,OPP-1006,2026-12-10,call,Negotiation update

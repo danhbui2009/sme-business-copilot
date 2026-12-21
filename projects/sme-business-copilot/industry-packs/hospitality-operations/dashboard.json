@@ -1,0 +1,30 @@
+{
+  "kpi_ids": [
+    "hospitality.available_room_nights",
+    "hospitality.sold_room_nights",
+    "hospitality.room_revenue",
+    "hospitality.occupancy_rate",
+    "hospitality.adr",
+    "hospitality.revpar",
+    "hospitality.unsold_room_nights"
+  ],
+  "display_order": [
+    "hospitality.available_room_nights",
+    "hospitality.sold_room_nights",
+    "hospitality.room_revenue",
+    "hospitality.occupancy_rate",
+    "hospitality.adr",
+    "hospitality.revpar",
+    "hospitality.unsold_room_nights"
+  ],
+  "chart_types": [
+    "bar",
+    "line"
+  ],
+  "table_columns": [
+    "name",
+    "value",
+    "unit",
+    "period"
+  ]
+}

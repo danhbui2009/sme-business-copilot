@@ -1,0 +1,6 @@
+contract_no,issued_on,premium_amount,pay_freq,policy_state,active_at_year_end,denom_ccy
+POL-001,2025-02-01,1000,MONTHLY,IN_FORCE,true,USD
+POL-002,2025-04-01,2000,QUARTERLY,IN_FORCE,true,USD
+POL-003,2025-08-01,3000,ANNUAL,LAPSED,false,USD
+POL-004,2026-02-01,3000,ANNUAL,IN_FORCE,true,USD
+POL-005,2024-10-01,500,MONTHLY,LAPSED,false,USD

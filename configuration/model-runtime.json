@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "default_mode": "deterministic",
+  "local_provider": "ollama-local",
+  "endpoint": "http://127.0.0.1:11434",
+  "model_id": "qwen2.5:1.5b-instruct",
+  "request_timeout_seconds": 90,
+  "cloud_fallback": false,
+  "external_enabled": false,
+  "notes": "Ollama mode must be selected explicitly. This configuration never enables cloud inference or deterministic fallback as real-model output."
+}

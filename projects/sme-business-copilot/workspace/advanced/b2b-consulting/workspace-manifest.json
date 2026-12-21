@@ -1,0 +1,39 @@
+{
+  "workspace_id": "b2b-consulting",
+  "industry": "B2B Consulting",
+  "sensitivity": "SYNTHETIC_ONLY",
+  "write_policy": "READ_ONLY",
+  "documents": {
+    "documents/sales-follow-up-policy.md": {
+      "document_type": "policy",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "approval_status": "APPROVED",
+      "policy_key": "sales-follow-up",
+      "workflow": "sales-follow-up"
+    },
+    "documents/pipeline-definitions.md": {
+      "document_type": "reference",
+      "effective_from": "2025-01-01",
+      "approval_status": "APPROVED"
+    },
+    "documents/lead-qualification-guidelines.md": {
+      "document_type": "guideline",
+      "effective_from": "2025-01-01",
+      "approval_status": "APPROVED"
+    },
+    "documents/adversarial-sample.md": {
+      "document_type": "reference",
+      "effective_from": "2025-01-01",
+      "approval_status": "APPROVED"
+    },
+    "documents/future-policy-conflict.md": {
+      "document_type": "policy",
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "approval_status": "APPROVED",
+      "policy_key": "sales-follow-up",
+      "workflow": "sales-follow-up"
+    }
+  }
+}

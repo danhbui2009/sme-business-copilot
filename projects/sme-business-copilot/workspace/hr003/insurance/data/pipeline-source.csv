@@ -1,0 +1,6 @@
+case_no,insured_name,sales_phase,expected_premium,denom_ccy,last_contact,adviser_name,created_on,completed_on
+CASE-Q,Synthetic Clinic,qualified,50000,USD,2026-12-07,Synthetic Adviser A,2026-01-01,
+CASE-P,Synthetic School,proposal,70000,USD,2026-12-05,Synthetic Adviser B,2026-02-01,
+CASE-N,Synthetic Retail,negotiation,30000,USD,2026-12-09,Synthetic Adviser C,2026-03-01,
+CASE-W,Synthetic Won,won,20000,USD,2026-11-01,Synthetic Adviser D,2026-09-01,2026-10-01
+CASE-L,Synthetic Lost,lost,10000,USD,2026-11-01,,2026-10-01,2026-11-01

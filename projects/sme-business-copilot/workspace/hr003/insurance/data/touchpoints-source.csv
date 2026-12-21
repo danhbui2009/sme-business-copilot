@@ -1,0 +1,4 @@
+event_ref,case_no,contact_time,contact_type,memo
+EVENT-Q,CASE-Q,2026-12-07,call,synthetic interaction
+EVENT-P,CASE-P,2026-12-05,email,synthetic interaction
+EVENT-N,CASE-N,2026-12-09,meeting,synthetic interaction

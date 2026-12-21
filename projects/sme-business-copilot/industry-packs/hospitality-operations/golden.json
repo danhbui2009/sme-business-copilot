@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "suite": "Hospitality 30-day synthetic golden v1.0",
+  "classification": "FROZEN_SYNTHETIC_EXPECTATIONS",
+  "provenance": "Independently specified by 12 rooms × 30 nights; 9 sold rooms per date × 30; 270 × 60 USD.",
+  "workspace_id": "lotus-boutique-homestay",
+  "reporting_period": {
+    "start": "2026-01-01",
+    "end": "2026-01-30"
+  },
+  "expected": {
+    "available_room_nights": "360.000000",
+    "sold_room_nights": "270.000000",
+    "occupancy_rate": "75.000000",
+    "room_revenue": "16200.000000",
+    "adr": "60.000000",
+    "revpar": "45.000000",
+    "unsold_room_nights": "90.000000"
+  },
+  "boundary_expectations": {
+    "cancelled_sold_nights": 0,
+    "no_show_sold_nights": 0,
+    "out_of_service_available_nights": 0,
+    "outside_period_record_excluded": true,
+    "duplicate_room_date": "REJECT",
+    "invalid_room_id": "REJECT",
+    "zero_sold_denominator": "CONTROLLED_REFUSAL",
+    "zero_available_denominator": "CONTROLLED_REFUSAL",
+    "mixed_currency": "REJECT",
+    "overbooked_inventory": "REJECT"
+  }
+}

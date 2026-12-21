@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "workspace_id": "b2b-consulting",
+  "company_id": "synthetic-b2b-consulting",
+  "industry": "B2B Consulting",
+  "departments": [
+    "Sales",
+    "Finance"
+  ],
+  "workflows": [
+    "sales-follow-up",
+    "period-close"
+  ],
+  "sensitivity": "SYNTHETIC_ONLY",
+  "test_fixture": true,
+  "governance": {
+    "workspace_id": "b2b-consulting",
+    "external_enabled": false,
+    "authorization": "LOCAL_READ_ONLY"
+  },
+  "configuration_versions": [
+    {
+      "config_id": "hr003-b2b-consulting-configuration",
+      "version": "1.0.0",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "layers": [
+        {
+          "config_id": "platform-defaults-v1",
+          "level": "PLATFORM",
+          "approval_status": "APPROVED",
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "values": {
+            "currency": "USD",
+            "timezone": "UTC",
+            "reporting_period": {
+              "start": "2026-01-01",
+              "end": "2026-12-31"
+            },
+            "stage_groups": {
+              "OPEN": [
+                "qualified",
+                "proposal",
+                "negotiation"
+              ],
+              "CLOSED_WON": [
+                "won"
+              ],
+              "CLOSED_LOST": [
+                "lost"
+              ]
+            }
+          }
+        },
+        {
+          "config_id": "industry-b2b-consulting-v1",
+          "level": "INDUSTRY",
+          "approval_status": "APPROVED",
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "values": {
+            "follow_up_days_by_stage": {
+              "qualified": 2,
+              "proposal": 7,
+              "negotiation": 7
+            }
+          }
+        },
+        {
+          "config_id": "company-b2b-consulting-v1",
+          "level": "COMPANY",
+          "approval_status": "APPROVED",
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "values": {
+            "required_opportunity_fields": [
+              "account_name",
+              "stage",
+              "amount",
+              "currency",
+              "created_date",
+              "last_interaction_date",
+              "decision_maker"
+            ]
+          }
+        },
+        {
+          "config_id": "workflow-consulting-sales-v1",
+          "level": "WORKFLOW",
+          "approval_status": "APPROVED",
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "values": {
+            "follow_up_days_by_stage": {
+              "qualified": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "config_id": "hr003-b2b-consulting-configuration-1.1",
+      "version": "1.1.0",
+      "approval_status": "APPROVED",
+      "effective_from": "2026-06-01",
+      "effective_to": null,
+      "layers": [
+        {
+          "config_id": "platform-defaults-v1",
+          "level": "PLATFORM",
+          "approval_status": "APPROVED",
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "values": {
+            "currency": "USD",
+            "timezone": "UTC",
+            "reporting_period": {
+              "start": "2026-01-01",
+              "end": "2026-12-31"
+            },
+            "stage_groups": {
+              "OPEN": [
+                "qualified",
+                "proposal",
+                "negotiation"
+              ],
+              "CLOSED_WON": [
+                "won"
+              ],
+              "CLOSED_LOST": [
+                "lost"
+              ]
+            }
+          }
+        },
+        {
+          "config_id": "industry-b2b-consulting-v1",
+          "level": "INDUSTRY",
+          "approval_status": "APPROVED",
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "values": {
+            "follow_up_days_by_stage": {
+              "qualified": 2,
+              "proposal": 7,
+              "negotiation": 7
+            }
+          }
+        },
+        {
+          "config_id": "company-b2b-consulting-v1",
+          "level": "COMPANY",
+          "approval_status": "APPROVED",
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "values": {
+            "required_opportunity_fields": [
+              "account_name",
+              "stage",
+              "amount",
+              "currency",
+              "created_date",
+              "last_interaction_date",
+              "decision_maker"
+            ]
+          }
+        },
+        {
+          "config_id": "workflow-b2b-consulting-approved-override-v1.1",
+          "level": "WORKFLOW",
+          "approval_status": "APPROVED",
+          "effective_from": "2026-06-01",
+          "effective_to": null,
+          "values": {
+            "follow_up_days_by_stage": {
+              "qualified": 4
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "data_mappings": [
+    {
+      "mapping_id": "b2b-pipeline-source-v1",
+      "source_file": "data/opportunities-source.csv",
+      "entity": "opportunity",
+      "id_field": "opportunity_id",
+      "version": "1.0.0",
+      "scope": "SYNTHETIC_WORKSPACE",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "grain": "ONE_ROW_PER_OPPORTUNITY_ID",
+      "validation_status": "CURRENT_PASS",
+      "mapping": {
+        "deal_ref": {
+          "field": "opportunity_id",
+          "type": "STRING"
+        },
+        "client_label": {
+          "field": "account_name",
+          "type": "STRING"
+        },
+        "pipeline_step": {
+          "field": "stage",
+          "type": "STRING"
+        },
+        "deal_amount": {
+          "field": "amount",
+          "type": "DECIMAL"
+        },
+        "currency": {
+          "field": "currency",
+          "type": "STRING"
+        },
+        "last_touch": {
+          "field": "last_interaction_date",
+          "type": "DATE"
+        },
+        "decision_owner": {
+          "field": "decision_maker",
+          "type": "STRING"
+        },
+        "opened_on": {
+          "field": "created_date",
+          "type": "DATE"
+        },
+        "closed_on": {
+          "field": "close_date",
+          "type": "DATE"
+        }
+      },
+      "required_fields": [
+        "opportunity_id",
+        "account_name",
+        "stage",
+        "amount",
+        "currency",
+        "created_date",
+        "last_interaction_date"
+      ],
+      "workspace_id": "b2b-consulting"
+    },
+    {
+      "mapping_id": "b2b-ledger-map-v1",
+      "source_file": "data/transactions-source.csv",
+      "entity": "transaction",
+      "id_field": "transaction_id",
+      "version": "1.0.0",
+      "scope": "SYNTHETIC_WORKSPACE",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "grain": "ONE_ROW_PER_TRANSACTION_ID",
+      "validation_status": "CURRENT_PASS",
+      "mapping": {
+        "txn_ref": {
+          "field": "transaction_id",
+          "type": "STRING"
+        },
+        "booked_on": {
+          "field": "transaction_date",
+          "type": "DATE"
+        },
+        "gross_revenue": {
+          "field": "amount",
+          "type": "DECIMAL"
+        },
+        "direct_cost": {
+          "field": "cost",
+          "type": "DECIMAL"
+        },
+        "currency": {
+          "field": "currency",
+          "type": "STRING"
+        },
+        "eligible_flag": {
+          "field": "eligible",
+          "type": "BOOLEAN"
+        }
+      },
+      "required_fields": [
+        "transaction_id",
+        "transaction_date",
+        "amount",
+        "cost",
+        "currency",
+        "eligible"
+      ],
+      "workspace_id": "b2b-consulting"
+    },
+    {
+      "mapping_id": "b2b-lead-map-v1",
+      "source_file": "data/leads-source.csv",
+      "entity": "lead",
+      "id_field": "lead_id",
+      "version": "1.0.0",
+      "scope": "SYNTHETIC_WORKSPACE",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "grain": "ONE_ROW_PER_LEAD_ID",
+      "validation_status": "CURRENT_PASS",
+      "mapping": {
+        "lead_ref": {
+          "field": "lead_id",
+          "type": "STRING"
+        },
+        "created_on": {
+          "field": "created_date",
+          "type": "DATE"
+        },
+        "converted_flag": {
+          "field": "converted",
+          "type": "BOOLEAN"
+        },
+        "qualification_complete": {
+          "field": "eligible",
+          "type": "BOOLEAN"
+        }
+      },
+      "required_fields": [
+        "lead_id",
+        "created_date",
+        "converted",
+        "eligible"
+      ],
+      "workspace_id": "b2b-consulting"
+    },
+    {
+      "mapping_id": "b2b-order-map-v1",
+      "source_file": "data/orders-source.csv",
+      "entity": "order",
+      "id_field": "order_id",
+      "version": "1.0.0",
+      "scope": "SYNTHETIC_WORKSPACE",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "grain": "ONE_ROW_PER_ORDER_ID",
+      "validation_status": "CURRENT_PASS",
+      "mapping": {
+        "receipt_no": {
+          "field": "order_id",
+          "type": "STRING"
+        },
+        "paid_on": {
+          "field": "order_date",
+          "type": "DATE"
+        },
+        "net_sales": {
+          "field": "amount",
+          "type": "DECIMAL"
+        },
+        "currency": {
+          "field": "currency",
+          "type": "STRING"
+        },
+        "eligible_flag": {
+          "field": "eligible",
+          "type": "BOOLEAN"
+        }
+      },
+      "required_fields": [
+        "order_id",
+        "order_date",
+        "amount",
+        "currency",
+        "eligible"
+      ],
+      "workspace_id": "b2b-consulting"
+    },
+    {
+      "mapping_id": "b2b-target-map-v1",
+      "source_file": "data/targets-source.csv",
+      "entity": "target",
+      "id_field": "target_id",
+      "version": "1.0.0",
+      "scope": "SYNTHETIC_WORKSPACE",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "grain": "ONE_ROW_PER_TARGET_ID",
+      "validation_status": "CURRENT_PASS",
+      "mapping": {
+        "target_ref": {
+          "field": "target_id",
+          "type": "STRING"
+        },
+        "period_date": {
+          "field": "period_date",
+          "type": "DATE"
+        },
+        "goal_usd": {
+          "field": "target_amount",
+          "type": "DECIMAL"
+        },
+        "actual_result": {
+          "field": "actual_amount",
+          "type": "DECIMAL"
+        },
+        "currency": {
+          "field": "currency",
+          "type": "STRING"
+        }
+      },
+      "required_fields": [
+        "target_id",
+        "period_date",
+        "target_amount",
+        "actual_amount",
+        "currency"
+      ],
+      "workspace_id": "b2b-consulting"
+    },
+    {
+      "mapping_id": "b2b-customer-map-v1",
+      "source_file": "data/customers-source.csv",
+      "entity": "customer",
+      "id_field": "customer_id",
+      "version": "1.0.0",
+      "scope": "SYNTHETIC_WORKSPACE",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "grain": "ONE_ROW_PER_CUSTOMER_ID",
+      "validation_status": "CURRENT_PASS",
+      "mapping": {
+        "client_key": {
+          "field": "customer_id",
+          "type": "STRING"
+        },
+        "client_name": {
+          "field": "customer_name",
+          "type": "STRING"
+        },
+        "market_band": {
+          "field": "segment",
+          "type": "STRING"
+        }
+      },
+      "required_fields": [
+        "customer_id",
+        "customer_name"
+      ],
+      "workspace_id": "b2b-consulting"
+    },
+    {
+      "mapping_id": "b2b-interaction-map-v1",
+      "source_file": "data/interactions-source.csv",
+      "entity": "interaction",
+      "id_field": "interaction_id",
+      "version": "1.0.0",
+      "scope": "SYNTHETIC_WORKSPACE",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "grain": "ONE_ROW_PER_INTERACTION_ID",
+      "validation_status": "CURRENT_PASS",
+      "mapping": {
+        "touch_ref": {
+          "field": "interaction_id",
+          "type": "STRING"
+        },
+        "deal_ref": {
+          "field": "opportunity_id",
+          "type": "STRING"
+        },
+        "happened_on": {
+          "field": "interaction_date",
+          "type": "DATE"
+        },
+        "channel": {
+          "field": "channel",
+          "type": "STRING"
+        },
+        "summary": {
+          "field": "note",
+          "type": "STRING"
+        }
+      },
+      "required_fields": [
+        "interaction_id",
+        "opportunity_id",
+        "interaction_date"
+      ],
+      "workspace_id": "b2b-consulting"
+    }
+  ],
+  "source_schemas": [
+    "b2b-pipeline-source-v1",
+    "b2b-ledger-map-v1",
+    "b2b-lead-map-v1",
+    "b2b-order-map-v1",
+    "b2b-target-map-v1",
+    "b2b-customer-map-v1",
+    "b2b-interaction-map-v1"
+  ],
+  "provenance": {
+    "owner_approved_commercial_policy": false,
+    "description": "Separate approved synthetic configuration-only override demonstration; not active default."
+  }
+}

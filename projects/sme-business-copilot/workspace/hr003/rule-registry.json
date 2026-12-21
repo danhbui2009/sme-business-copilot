@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "registry_id": "hr003-rules-v1",
+  "sensitivity": "SYNTHETIC_ONLY",
+  "rules": [
+    {
+      "rule_id": "sales.follow_up_interval_by_stage",
+      "version": "1.0.0",
+      "description": "Return configured follow-up interval for a stage.",
+      "rule_type": "FOLLOW_UP_INTERVAL_BY_STAGE",
+      "workspaces": "*",
+      "conditions": [],
+      "parameters": {},
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "approval_status": "APPROVED",
+      "priority": 100
+    },
+    {
+      "rule_id": "sales.overdue_follow_up_detection",
+      "version": "1.0.0",
+      "description": "Detect open opportunities at or beyond their configured calendar-day interval.",
+      "rule_type": "OVERDUE_FOLLOW_UP_DETECTION",
+      "workspaces": "*",
+      "conditions": [],
+      "parameters": {},
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "approval_status": "APPROVED",
+      "priority": 100
+    },
+    {
+      "rule_id": "sales.stage_eligibility",
+      "version": "1.0.0",
+      "description": "Check whether a stage belongs to a configured stage group.",
+      "rule_type": "STAGE_ELIGIBILITY",
+      "workspaces": "*",
+      "conditions": [],
+      "parameters": {},
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "approval_status": "APPROVED",
+      "priority": 100
+    },
+    {
+      "rule_id": "finance.gross_margin_threshold",
+      "version": "1.0.0",
+      "description": "Evaluate the synthetic minimum gross margin threshold.",
+      "rule_type": "KPI_THRESHOLD",
+      "workspaces": "*",
+      "conditions": [],
+      "parameters": {
+        "kpi_id": "universal.gross_margin",
+        "operator": "GTE",
+        "threshold": 30
+      },
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "approval_status": "APPROVED",
+      "priority": 100
+    },
+    {
+      "rule_id": "sales.missing_required_information",
+      "version": "1.0.0",
+      "description": "Report opportunities missing configured required fields.",
+      "rule_type": "MISSING_REQUIRED_INFORMATION",
+      "workspaces": "*",
+      "conditions": [],
+      "parameters": {},
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "approval_status": "APPROVED",
+      "priority": 100
+    }
+  ]
+}

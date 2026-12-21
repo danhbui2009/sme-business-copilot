@@ -1,0 +1,36 @@
+{
+  "kpi_ids": [
+    "universal.revenue",
+    "universal.gross_profit",
+    "universal.gross_margin",
+    "universal.conversion_rate",
+    "universal.average_order_value",
+    "universal.target_achievement",
+    "functional.open_pipeline_value",
+    "functional.overdue_follow_up_count",
+    "industry.insurance_ape",
+    "industry.insurance_persistency_rate"
+  ],
+  "display_order": [
+    "universal.revenue",
+    "universal.gross_profit",
+    "universal.gross_margin",
+    "universal.conversion_rate",
+    "universal.average_order_value",
+    "universal.target_achievement",
+    "functional.open_pipeline_value",
+    "functional.overdue_follow_up_count",
+    "industry.insurance_ape",
+    "industry.insurance_persistency_rate"
+  ],
+  "chart_types": [
+    "bar",
+    "line"
+  ],
+  "table_columns": [
+    "name",
+    "value",
+    "unit",
+    "period"
+  ]
+}

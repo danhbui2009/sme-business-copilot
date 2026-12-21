@@ -1,0 +1,561 @@
+{
+  "schema_version": 1,
+  "workspace_id": "insurance",
+  "company_id": "synthetic-insurance",
+  "industry": "Insurance",
+  "departments": [
+    "Sales",
+    "Finance"
+  ],
+  "workflows": [
+    "sales-follow-up",
+    "period-close"
+  ],
+  "sensitivity": "SYNTHETIC_ONLY",
+  "test_fixture": true,
+  "governance": {
+    "workspace_id": "insurance",
+    "external_enabled": false,
+    "authorization": "LOCAL_READ_ONLY"
+  },
+  "configuration_versions": [
+    {
+      "config_id": "hr003-insurance-configuration",
+      "version": "1.0.0",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "layers": [
+        {
+          "config_id": "platform-defaults-v1",
+          "level": "PLATFORM",
+          "approval_status": "APPROVED",
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "values": {
+            "currency": "USD",
+            "timezone": "UTC",
+            "reporting_period": {
+              "start": "2026-01-01",
+              "end": "2026-12-31"
+            },
+            "stage_groups": {
+              "OPEN": [
+                "qualified",
+                "proposal",
+                "negotiation"
+              ],
+              "CLOSED_WON": [
+                "won"
+              ],
+              "CLOSED_LOST": [
+                "lost"
+              ]
+            }
+          }
+        },
+        {
+          "config_id": "industry-insurance-v1",
+          "level": "INDUSTRY",
+          "approval_status": "APPROVED",
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "values": {
+            "follow_up_days_by_stage": {
+              "qualified": 5,
+              "proposal": 3,
+              "negotiation": 4
+            }
+          }
+        },
+        {
+          "config_id": "company-insurance-v1",
+          "level": "COMPANY",
+          "approval_status": "APPROVED",
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "values": {
+            "required_opportunity_fields": [
+              "account_name",
+              "stage",
+              "amount",
+              "currency",
+              "created_date",
+              "last_interaction_date",
+              "decision_maker"
+            ]
+          }
+        },
+        {
+          "config_id": "workflow-insurance-sales-v1",
+          "level": "WORKFLOW",
+          "approval_status": "APPROVED",
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "values": {
+            "follow_up_days_by_stage": {
+              "negotiation": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "config_id": "hr003-insurance-configuration-1.1",
+      "version": "1.1.0",
+      "approval_status": "APPROVED",
+      "effective_from": "2026-06-01",
+      "effective_to": null,
+      "layers": [
+        {
+          "config_id": "platform-defaults-v1",
+          "level": "PLATFORM",
+          "approval_status": "APPROVED",
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "values": {
+            "currency": "USD",
+            "timezone": "UTC",
+            "reporting_period": {
+              "start": "2026-01-01",
+              "end": "2026-12-31"
+            },
+            "stage_groups": {
+              "OPEN": [
+                "qualified",
+                "proposal",
+                "negotiation"
+              ],
+              "CLOSED_WON": [
+                "won"
+              ],
+              "CLOSED_LOST": [
+                "lost"
+              ]
+            }
+          }
+        },
+        {
+          "config_id": "industry-insurance-v1",
+          "level": "INDUSTRY",
+          "approval_status": "APPROVED",
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "values": {
+            "follow_up_days_by_stage": {
+              "qualified": 5,
+              "proposal": 3,
+              "negotiation": 4
+            }
+          }
+        },
+        {
+          "config_id": "company-insurance-v1",
+          "level": "COMPANY",
+          "approval_status": "APPROVED",
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "values": {
+            "required_opportunity_fields": [
+              "account_name",
+              "stage",
+              "amount",
+              "currency",
+              "created_date",
+              "last_interaction_date",
+              "decision_maker"
+            ]
+          }
+        },
+        {
+          "config_id": "workflow-insurance-approved-override-v1.1",
+          "level": "WORKFLOW",
+          "approval_status": "APPROVED",
+          "effective_from": "2026-06-01",
+          "effective_to": null,
+          "values": {
+            "follow_up_days_by_stage": {
+              "negotiation": 4,
+              "qualified": 2
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "data_mappings": [
+    {
+      "mapping_id": "insurance-pipeline-source-v1",
+      "source_file": "data/pipeline-source.csv",
+      "entity": "opportunity",
+      "id_field": "opportunity_id",
+      "version": "1.0.0",
+      "scope": "SYNTHETIC_WORKSPACE",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "grain": "ONE_ROW_PER_OPPORTUNITY_ID",
+      "validation_status": "CURRENT_PASS",
+      "mapping": {
+        "case_no": {
+          "field": "opportunity_id",
+          "type": "STRING"
+        },
+        "insured_name": {
+          "field": "account_name",
+          "type": "STRING"
+        },
+        "sales_phase": {
+          "field": "stage",
+          "type": "STRING"
+        },
+        "expected_premium": {
+          "field": "amount",
+          "type": "DECIMAL"
+        },
+        "denom_ccy": {
+          "field": "currency",
+          "type": "STRING"
+        },
+        "last_contact": {
+          "field": "last_interaction_date",
+          "type": "DATE"
+        },
+        "adviser_name": {
+          "field": "decision_maker",
+          "type": "STRING"
+        },
+        "created_on": {
+          "field": "created_date",
+          "type": "DATE"
+        },
+        "completed_on": {
+          "field": "close_date",
+          "type": "DATE"
+        }
+      },
+      "required_fields": [
+        "opportunity_id",
+        "account_name",
+        "stage",
+        "amount",
+        "currency",
+        "created_date",
+        "last_interaction_date"
+      ],
+      "workspace_id": "insurance"
+    },
+    {
+      "mapping_id": "insurance-ledger-map-v1",
+      "source_file": "data/ledger-source.csv",
+      "entity": "transaction",
+      "id_field": "transaction_id",
+      "version": "1.0.0",
+      "scope": "SYNTHETIC_WORKSPACE",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "grain": "ONE_ROW_PER_TRANSACTION_ID",
+      "validation_status": "CURRENT_PASS",
+      "mapping": {
+        "ledger_key": {
+          "field": "transaction_id",
+          "type": "STRING"
+        },
+        "posted_at": {
+          "field": "transaction_date",
+          "type": "DATE"
+        },
+        "earned_revenue": {
+          "field": "amount",
+          "type": "DECIMAL"
+        },
+        "incurred_cost": {
+          "field": "cost",
+          "type": "DECIMAL"
+        },
+        "denom_ccy": {
+          "field": "currency",
+          "type": "STRING"
+        },
+        "include_for_kpi": {
+          "field": "eligible",
+          "type": "BOOLEAN"
+        }
+      },
+      "required_fields": [
+        "transaction_id",
+        "transaction_date",
+        "amount",
+        "cost",
+        "currency",
+        "eligible"
+      ],
+      "workspace_id": "insurance"
+    },
+    {
+      "mapping_id": "insurance-prospect-map-v1",
+      "source_file": "data/prospects-source.csv",
+      "entity": "lead",
+      "id_field": "lead_id",
+      "version": "1.0.0",
+      "scope": "SYNTHETIC_WORKSPACE",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "grain": "ONE_ROW_PER_LEAD_ID",
+      "validation_status": "CURRENT_PASS",
+      "mapping": {
+        "prospect_key": {
+          "field": "lead_id",
+          "type": "STRING"
+        },
+        "registered_at": {
+          "field": "created_date",
+          "type": "DATE"
+        },
+        "became_customer": {
+          "field": "converted",
+          "type": "BOOLEAN"
+        },
+        "screening_complete": {
+          "field": "eligible",
+          "type": "BOOLEAN"
+        }
+      },
+      "required_fields": [
+        "lead_id",
+        "created_date",
+        "converted",
+        "eligible"
+      ],
+      "workspace_id": "insurance"
+    },
+    {
+      "mapping_id": "insurance-order-map-v1",
+      "source_file": "data/purchases-source.csv",
+      "entity": "order",
+      "id_field": "order_id",
+      "version": "1.0.0",
+      "scope": "SYNTHETIC_WORKSPACE",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "grain": "ONE_ROW_PER_ORDER_ID",
+      "validation_status": "CURRENT_PASS",
+      "mapping": {
+        "receipt_no": {
+          "field": "order_id",
+          "type": "STRING"
+        },
+        "paid_on": {
+          "field": "order_date",
+          "type": "DATE"
+        },
+        "gross_total": {
+          "field": "amount",
+          "type": "DECIMAL"
+        },
+        "denom_ccy": {
+          "field": "currency",
+          "type": "STRING"
+        },
+        "count_for_aov": {
+          "field": "eligible",
+          "type": "BOOLEAN"
+        }
+      },
+      "required_fields": [
+        "order_id",
+        "order_date",
+        "amount",
+        "currency",
+        "eligible"
+      ],
+      "workspace_id": "insurance"
+    },
+    {
+      "mapping_id": "insurance-target-map-v1",
+      "source_file": "data/quota-source.csv",
+      "entity": "target",
+      "id_field": "target_id",
+      "version": "1.0.0",
+      "scope": "SYNTHETIC_WORKSPACE",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "grain": "ONE_ROW_PER_TARGET_ID",
+      "validation_status": "CURRENT_PASS",
+      "mapping": {
+        "quota_key": {
+          "field": "target_id",
+          "type": "STRING"
+        },
+        "period": {
+          "field": "period_date",
+          "type": "DATE"
+        },
+        "planned_amount": {
+          "field": "target_amount",
+          "type": "DECIMAL"
+        },
+        "actual_booked": {
+          "field": "actual_amount",
+          "type": "DECIMAL"
+        },
+        "denom_ccy": {
+          "field": "currency",
+          "type": "STRING"
+        }
+      },
+      "required_fields": [
+        "target_id",
+        "period_date",
+        "target_amount",
+        "actual_amount",
+        "currency"
+      ],
+      "workspace_id": "insurance"
+    },
+    {
+      "mapping_id": "insurance-policy-map-v1",
+      "source_file": "data/policies-source.csv",
+      "entity": "policy",
+      "id_field": "policy_id",
+      "version": "1.0.0",
+      "scope": "SYNTHETIC_WORKSPACE",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "grain": "ONE_ROW_PER_POLICY_ID",
+      "validation_status": "CURRENT_PASS",
+      "mapping": {
+        "contract_no": {
+          "field": "policy_id",
+          "type": "STRING"
+        },
+        "issued_on": {
+          "field": "inception_date",
+          "type": "DATE"
+        },
+        "premium_amount": {
+          "field": "premium_amount",
+          "type": "DECIMAL"
+        },
+        "pay_freq": {
+          "field": "premium_frequency",
+          "type": "STRING"
+        },
+        "policy_state": {
+          "field": "status",
+          "type": "STRING"
+        },
+        "active_at_year_end": {
+          "field": "active_at_period_end",
+          "type": "BOOLEAN"
+        },
+        "denom_ccy": {
+          "field": "currency",
+          "type": "STRING"
+        }
+      },
+      "required_fields": [
+        "policy_id",
+        "inception_date",
+        "premium_amount",
+        "premium_frequency",
+        "status",
+        "active_at_period_end",
+        "currency"
+      ],
+      "workspace_id": "insurance"
+    },
+    {
+      "mapping_id": "insurance-customer-map-v1",
+      "source_file": "data/clients-source.csv",
+      "entity": "customer",
+      "id_field": "customer_id",
+      "version": "1.0.0",
+      "scope": "SYNTHETIC_WORKSPACE",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "grain": "ONE_ROW_PER_CUSTOMER_ID",
+      "validation_status": "CURRENT_PASS",
+      "mapping": {
+        "party_no": {
+          "field": "customer_id",
+          "type": "STRING"
+        },
+        "display_label": {
+          "field": "customer_name",
+          "type": "STRING"
+        },
+        "client_segment": {
+          "field": "segment",
+          "type": "STRING"
+        }
+      },
+      "required_fields": [
+        "customer_id",
+        "customer_name"
+      ],
+      "workspace_id": "insurance"
+    },
+    {
+      "mapping_id": "insurance-interaction-map-v1",
+      "source_file": "data/touchpoints-source.csv",
+      "entity": "interaction",
+      "id_field": "interaction_id",
+      "version": "1.0.0",
+      "scope": "SYNTHETIC_WORKSPACE",
+      "approval_status": "APPROVED",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "grain": "ONE_ROW_PER_INTERACTION_ID",
+      "validation_status": "CURRENT_PASS",
+      "mapping": {
+        "event_ref": {
+          "field": "interaction_id",
+          "type": "STRING"
+        },
+        "case_no": {
+          "field": "opportunity_id",
+          "type": "STRING"
+        },
+        "contact_time": {
+          "field": "interaction_date",
+          "type": "DATE"
+        },
+        "contact_type": {
+          "field": "channel",
+          "type": "STRING"
+        },
+        "memo": {
+          "field": "note",
+          "type": "STRING"
+        }
+      },
+      "required_fields": [
+        "interaction_id",
+        "opportunity_id",
+        "interaction_date"
+      ],
+      "workspace_id": "insurance"
+    }
+  ],
+  "source_schemas": [
+    "insurance-pipeline-source-v1",
+    "insurance-ledger-map-v1",
+    "insurance-prospect-map-v1",
+    "insurance-order-map-v1",
+    "insurance-target-map-v1",
+    "insurance-policy-map-v1",
+    "insurance-customer-map-v1",
+    "insurance-interaction-map-v1"
+  ],
+  "provenance": {
+    "owner_approved_commercial_policy": false,
+    "description": "Separate approved synthetic configuration-only override demonstration; not active default."
+  }
+}

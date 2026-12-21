@@ -1,0 +1,28 @@
+{
+  "workspace_id": "lotus-boutique-homestay",
+  "industry": "Hospitality",
+  "sensitivity": "SYNTHETIC_ONLY",
+  "write_policy": "READ_ONLY",
+  "documents": {
+    "reservation-procedures.md": {
+      "document_type": "procedure",
+      "effective_from": "2026-01-01",
+      "approval_status": "APPROVED"
+    },
+    "guest-service-sop.md": {
+      "document_type": "procedure",
+      "effective_from": "2026-01-01",
+      "approval_status": "APPROVED"
+    },
+    "housekeeping-sop.md": {
+      "document_type": "procedure",
+      "effective_from": "2026-01-01",
+      "approval_status": "APPROVED"
+    },
+    "daily-reporting-sop.md": {
+      "document_type": "procedure",
+      "effective_from": "2026-01-01",
+      "approval_status": "APPROVED"
+    }
+  }
+}

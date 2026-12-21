@@ -1,0 +1,13 @@
+opportunity_id,account_name,stage,amount_usd,last_interaction_date,owner
+OPP-1001,Northwind Bicycle,qualified,12500,2026-12-08,Avery Chen
+OPP-1002,Blue Harbor Foods,proposal,24000,2026-12-01,Jordan Lee
+OPP-1003,Cedar Works,negotiation,37500,2026-12-02,Avery Chen
+OPP-1004,Maple Street Clinic,qualified,8200,2026-12-09,Jordan Lee
+OPP-1005,Orchid Supply,proposal,18600,2026-12-05,Avery Chen
+OPP-1006,Redwood Learning,negotiation,42000,2026-12-10,Jordan Lee
+OPP-1007,Silverline Studio,won,11000,2026-12-01,Avery Chen
+OPP-1008,Westlake Repair,lost,9300,2026-11-25,Jordan Lee
+OPP-1009,Juniper Market,qualified,15400,2026-12-07,Avery Chen
+OPP-1010,Granite Office,proposal,27500,2026-11-27,Jordan Lee
+OPP-1011,Harborview Dental,negotiation,31500,2026-12-04,Avery Chen
+OPP-1012,Willow Creek Design,qualified,6800,2026-12-10,Jordan Lee

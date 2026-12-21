@@ -1,0 +1,4 @@
+touch_ref,deal_ref,happened_on,channel,summary
+TOUCH-Q,DEAL-Q,2026-12-07,call,synthetic interaction
+TOUCH-P,DEAL-P,2026-12-05,email,synthetic interaction
+TOUCH-N,DEAL-N,2026-12-09,meeting,synthetic interaction
